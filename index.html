@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>결혼시장 × 언더더월드 온톨로지</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:  #f5f0e8;
+  --ivory:  #faf7f2;
+  --parchment: #ede8de;
+  --charcoal: #1c1c22;
+  --deep:   #12121a;
+  --rose:   #c8816a;
+  --rosegold: #d4956e;
+  --blush:  #e8c4b4;
+  --blush2: #f0ddd4;
+  --sage:   #7a9e8e;
+  --gold:   #b89a6a;
+  --golddim: #d4b88a;
+  --muted:  #7a7468;
+  --muteddark: #3a3830;
+  --border: rgba(184,154,106,0.25);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--charcoal);
+  color: var(--charcoal);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  cursor: default;
+}
+
+/* ── DECK ── */
+.deck { width:100%; height:100vh; position:relative; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+}
+
+.slide.active {
+  display: flex;
+  animation: fadeUp 0.65s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── TEXTURES ── */
+.tex-paper {
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+.tex-lines {
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image: repeating-linear-gradient(
+    0deg, transparent, transparent 59px, rgba(184,154,106,0.06) 59px, rgba(184,154,106,0.06) 60px
+  );
+}
+
+/* ── SHARED LAYOUT ── */
+.slide-inner {
+  position:relative; z-index:1;
+  width:100%; height:100%;
+  display:flex; flex-direction:column;
+  padding: 52px 72px 80px;
+}
+
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.tag::before {
+  content:'';
+  width: 24px; height: 1px;
+  background: currentColor;
+}
+
+.tag.rose { color: var(--rose); }
+.tag.gold { color: var(--gold); }
+.tag.sage { color: var(--sage); }
+.tag.muted { color: var(--muted); }
+
+.display-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.5px;
+}
+
+.slide-num {
+  position: absolute;
+  bottom: 48px; right: 72px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.brand {
+  position: absolute;
+  top: 52px; right: 72px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ─────────────────────────────────────────── */
+/* SLIDE 1 — COVER                             */
+/* ─────────────────────────────────────────── */
+#s1 {
+  background: var(--charcoal);
+  flex-direction: row;
+}
+
+#s1 .left-panel {
+  flex: 0 0 55%;
+  background: var(--ivory);
+  padding: 64px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+
+#s1 .right-panel {
+  flex: 1;
+  background: var(--charcoal);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 48px;
+}
+
+#s1 .cover-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+#s1 h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 6.5vw, 88px);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--charcoal);
+  margin-bottom: 32px;
+}
+
+#s1 h1 em {
+  font-style: italic;
+  color: var(--rose);
+  display: block;
+}
+
+#s1 .cover-sub {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 380px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+#s1 .cover-sub strong { color: var(--charcoal); font-weight: 500; }
+
+/* Ring diagram */
+.silo-rings {
+  position: relative;
+  width: 260px; height: 260px;
+}
+
+.silo-ring {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  left:50%; top:50%;
+  transform: translate(-50%,-50%);
+}
+
+.sr1 { width:260px; height:260px; border:1px solid rgba(245,240,232,0.08); }
+.sr2 { width:180px; height:180px; border:1px solid rgba(200,129,106,0.2); background: rgba(200,129,106,0.03); }
+.sr3 { width:100px; height:100px; border:1px solid rgba(200,129,106,0.4); background: rgba(200,129,106,0.06); }
+
+.silo-core {
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  width:40px; height:40px; border-radius:50%;
+  background: linear-gradient(135deg, var(--rose), var(--rosegold));
+  box-shadow: 0 0 24px rgba(200,129,106,0.35);
+}
+
+.silo-label {
+  position:absolute;
+  font-family:'DM Mono',monospace;
+  font-size:8px;
+  letter-spacing:2px;
+  color:rgba(245,240,232,0.4);
+  white-space:nowrap;
+}
+
+.silo-node {
+  position:absolute;
+  width:7px; height:7px; border-radius:50%;
+  background:var(--rose);
+  box-shadow:0 0 8px var(--rose);
+}
+
+.cover-caption {
+  margin-top: 32px;
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:2px;
+  color:rgba(245,240,232,0.25);
+  text-align:center;
+}
+
+/* ─────────────────────────────────────────── */
+/* SLIDE 2 — 결혼시장 현황                     */
+/* ─────────────────────────────────────────── */
+#s2 {
+  background: var(--ivory);
+  flex-direction: row;
+}
+
+#s2 .slide-inner { flex-direction: row; padding:0; }
+
+#s2 .col-left {
+  flex: 0 0 42%;
+  background: var(--charcoal);
+  padding: 64px 56px;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative;
+}
+
+#s2 .col-right {
+  flex:1;
+  background: var(--ivory);
+  padding: 64px 56px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+
+#s2 .big-stat {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  line-height:1;
+  margin-bottom:6px;
+}
+
+#s2 .stat-label {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(245,240,232,0.4);
+  margin-bottom: 28px;
+}
+
+#s2 .market-list { margin-top:24px; }
+
+.market-item {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(245,240,232,0.07);
+  display:flex; align-items:flex-start; gap:16px;
+}
+
+.mi-num {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color: rgba(245,240,232,0.25);
+  padding-top:2px;
+  min-width:20px;
+}
+
+.mi-body h4 { font-size:13px; font-weight:500; color:var(--cream); margin-bottom:3px; }
+.mi-body p  { font-size:11.5px; font-weight:300; color:rgba(245,240,232,0.45); line-height:1.6; }
+
+.category-pills {
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:24px;
+}
+
+.cpill {
+  padding:7px 14px;
+  border-radius:2px;
+  font-size:11.5px;
+  font-weight:400;
+  letter-spacing:0.5px;
+  display:flex; align-items:center; gap:6px;
+}
+
+.cpill.active {
+  background: var(--rose);
+  color: #fff;
+}
+.cpill.dim {
+  background: var(--parchment);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.market-desc {
+  font-size:13px;
+  font-weight:300;
+  color:var(--muted);
+  line-height:1.9;
+  margin-bottom:20px;
+}
+
+/* ─────────────────────────────────────────── */
+/* SLIDE 3 — 데이터 사일로 구조                */
+/* ─────────────────────────────────────────── */
+#s3 { background: var(--cream); }
+#s3 .slide-inner { justify-content:flex-start; }
+
+.silo-diagram {
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:0;
+  margin-top:36px;
+  width:100%;
+  position:relative;
+}
+
+.silo-diagram::before {
+  content:'';
+  position:absolute;
+  bottom:70px; left:10%; right:10%;
+  height:1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.silo-col {
+  flex:1;
+  display:flex; flex-direction:column; align-items:center;
+  position:relative;
+}
+
+.silo-tower {
+  width:72%; padding:0 12px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border-radius:3px 3px 0 0;
+  min-height: 90px;
+  position:relative;
+}
+
+.st-wedding   { background:#f0ddd4; border:1px solid #d4956e; height:180px; }
+.st-dress     { background:#e8e4f4; border:1px solid #9b8ec4; height:140px; }
+.st-studio    { background:#d4e8e0; border:1px solid #7ab09a; height:160px; }
+.st-catering  { background:#fce8d4; border:1px solid #d4a06a; height:120px; }
+.st-honey     { background:#e4e8f0; border:1px solid #7a8ec4; height:150px; }
+.st-ceremony  { background:#f0e8d4; border:1px solid #c4a46a; height:130px; }
+
+.silo-tower h5 {
+  font-size:11px;
+  font-weight:700;
+  text-align:center;
+  margin-bottom:4px;
+  color:var(--charcoal);
+}
+
+.silo-tower .silo-icon { font-size:22px; margin-bottom:8px; }
+
+.silo-tower .lock {
+  position:absolute;
+  top:10px; right:10px;
+  font-size:12px;
+  opacity:0.5;
+}
+
+.silo-base {
+  width:78%;
+  height:12px;
+  border-radius:0 0 3px 3px;
+  background:var(--parchment);
+  border: 1px solid var(--border);
+  border-top:none;
+}
+
+.silo-gap {
+  position:absolute;
+  bottom:70px; left:50%; right:0;
+  display:flex; align-items:center; justify-content:center;
+  width:100%;
+}
+
+.no-connect {
+  font-size:18px;
+  opacity:0.25;
+  color: var(--charcoal);
+  margin-bottom: 72px;
+}
+
+.silo-footer-text {
+  text-align:center;
+  margin-top:24px;
+  font-size:12px;
+  font-weight:300;
+  color:var(--muted);
+  font-family:'DM Mono',monospace;
+  letter-spacing:2px;
+}
+
+.pain-row {
+  display:flex; gap:12px;
+  margin-top:20px;
+  justify-content:center;
+}
+
+.pain-chip {
+  padding:8px 16px;
+  border:1px solid var(--border);
+  border-radius:2px;
+  font-size:11px;
+  color:var(--muted);
+  background:rgba(255,255,255,0.5);
+  display:flex; align-items:center; gap:6px;
+}
+
+.pain-chip .icon { font-size:13px; }
+
+/* ─────────────────────────────────────────── */
+/* SLIDE 4 — 소비자 고통 지점                  */
+/* ─────────────────────────────────────────── */
+#s4 { background: var(--charcoal); }
+#s4 .slide-inner { }
+
+.pain-grid {
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:16px;
+  margin-top:32px;
+  flex:1;
+}
+
+.pain-card {
+  padding:28px 24px;
+  border-radius:3px;
+  position:relative;
+  overflow:hidden;
+  display:flex; flex-direction:column;
+}
+
+.pain-card::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:2px;
+}
+
+.pc-a { background:rgba(245,240,232,0.03); border:1px solid rgba(245,240,232,0.07); }
+.pc-a::after { background: linear-gradient(90deg, var(--rose), transparent); }
+.pc-b { background:rgba(200,129,106,0.05); border:1px solid rgba(200,129,106,0.15); }
+.pc-b::after { background: linear-gradient(90deg, var(--rosegold), transparent); }
+.pc-c { background:rgba(122,158,142,0.05); border:1px solid rgba(122,158,142,0.15); }
+.pc-c::after { background: linear-gradient(90deg, var(--sage), transparent); }
+.pc-d { background:rgba(184,154,106,0.05); border:1px solid rgba(184,154,106,0.15); }
+.pc-d::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.pc-e { background:rgba(245,240,232,0.03); border:1px solid rgba(245,240,232,0.07); }
+.pc-e::after { background: linear-gradient(90deg, var(--blush), transparent); }
+.pc-f { background:rgba(200,129,106,0.05); border:1px solid rgba(200,129,106,0.15); }
+.pc-f::after { background: linear-gradient(90deg, var(--rose), transparent); }
+
+.pain-card .pc-num {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:var(--rose);
+  margin-bottom:14px;
+  letter-spacing:2px;
+}
+
+.pain-card .pc-icon { font-size:26px; margin-bottom:10px; }
+.pain-card h4 { font-size:14px; font-weight:700; color:var(--cream); margin-bottom:8px; }
+.pain-card p  { font-size:12px; font-weight:300; color:rgba(245,240,232,0.45); line-height:1.7; flex:1; }
+
+.pain-card .pc-impact {
+  margin-top:16px;
+  padding:8px 12px;
+  background:rgba(200,129,106,0.08);
+  border-radius:2px;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:var(--rosegold);
+  letter-spacing:1px;
+}
+
+/* ─────────────────────────────────────────── */
+/* SLIDE 5 — 3중 온톨로지 구조                 */
+/* ─────────────────────────────────────────── */
+#s5 { background: var(--ivory); flex-direction:row; }
+#s5 .slide-inner { flex-direction:row; padding:0; gap:0; }
+
+#s5 .onto-left {
+  flex: 0 0 44%;
+  padding: 64px 60px;
+  display:flex; flex-direction:column; justify-content:center;
+  background: var(--ivory);
+  position:relative;
+}
+
+#s5 .onto-right {
+  flex:1;
+  background: var(--charcoal);
+  padding: 64px 56px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+
+/* Concentric squares diagram */
+.concentric {
+  position:relative;
+  width:280px; height:280px;
+  margin:0 auto;
+}
+
+.c-rect {
+  position:absolute;
+  border-radius:6px;
+  left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  display:flex; align-items:center; justify-content:center;
+}
+
+.cr3 { width:280px; height:280px; border:1px solid rgba(184,154,106,0.2); background:rgba(184,154,106,0.03); }
+.cr2 { width:190px; height:190px; border:1px solid rgba(200,129,106,0.3); background:rgba(200,129,106,0.05); }
+.cr1 { width:100px; height:100px; border:1px solid rgba(122,158,142,0.5); background:rgba(122,158,142,0.08); }
+
+.c-core {
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  width:44px; height:44px; border-radius:4px;
+  background:linear-gradient(135deg, var(--sage), var(--rose));
+  box-shadow:0 0 20px rgba(200,129,106,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+}
+
+.c-tag {
+  position:absolute;
+  font-family:'DM Mono',monospace;
+  font-size:8px;
+  letter-spacing:2px;
+  padding:3px 8px;
+  border-radius:2px;
+}
+
+.ct3 { top:10px; left:50%; transform:translateX(-50%); color:var(--gold); background:rgba(184,154,106,0.1); }
+.ct2 { top:10px; left:50%; transform:translateX(-50%); color:var(--rose); background:rgba(200,129,106,0.1); }
+.ct1 { top:8px; left:50%; transform:translateX(-50%); color:var(--sage); background:rgba(122,158,142,0.1); }
+
+.onto-desc {
+  margin-top:32px;
+}
+
+.od-item {
+  padding:14px 0;
+  border-bottom:1px solid rgba(245,240,232,0.06);
+  display:flex; align-items:flex-start; gap:14px;
+}
+
+.od-dot {
+  width:8px; height:8px; border-radius:50%;
+  flex-shrink:0; margin-top:5px;
+}
+
+.od-dot.sage  { background:var(--sage); box-shadow:0 0 6px var(--sage); }
+.od-dot.rose  { background:var(--rose); box-shadow:0 0 6px var(--rose); }
+.od-dot.gold  { background:var(--gold); box-shadow:0 0 6px var(--gold); }
+
+.od-text h5 { font-size:13px; font-weight:500; color:var(--cream); margin-bottom:3px; }
+.od-text p  { font-size:11.5px; font-weight:300; color:rgba(245,240,232,0.4); line-height:1.6; }
+
+/* ─────────────────────────────────────────── */
+/* SLIDE 6 — 솔루션 아키텍처                   */
+/* ─────────────────────────────────────────── */
+#s6 { background: var(--cream); }
+
+.arch-flow {
+  display:flex;
+  align-items:stretch;
+  gap:0;
+  margin-top:36px;
+  width:100%;
+  flex:1;
+}
+
+.arch-node {
+  flex:1;
+  display:flex; flex-direction:column;
+  position:relative;
+}
+
+.arch-arrow {
+  flex:0 0 32px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px;
+  color:var(--border);
+  flex-direction:column;
+  gap:4px;
+}
+
+.arch-arrow span {
+  font-family:'DM Mono',monospace;
+  font-size:8px;
+  letter-spacing:1px;
+  color:var(--muted);
+  writing-mode:vertical-lr;
+  opacity:0.5;
+}
+
+.arch-box {
+  flex:1;
+  padding:22px 18px;
+  border-radius:3px;
+  display:flex; flex-direction:column;
+}
+
+.ab-gold   { background:rgba(184,154,106,0.08); border:1px solid rgba(184,154,106,0.3); }
+.ab-rose   { background:rgba(200,129,106,0.08); border:1px solid rgba(200,129,106,0.3); }
+.ab-sage   { background:rgba(122,158,142,0.08); border:1px solid rgba(122,158,142,0.3); }
+.ab-cream  { background:var(--ivory); border:1px solid var(--border); }
+
+.arch-box .ab-layer {
+  font-family:'DM Mono',monospace;
+  font-size:8px;
+  letter-spacing:3px;
+  margin-bottom:12px;
+}
+.ab-gold .ab-layer  { color:var(--gold); }
+.ab-rose .ab-layer  { color:var(--rose); }
+.ab-sage .ab-layer  { color:var(--sage); }
+.ab-cream .ab-layer { color:var(--muted); }
+
+.arch-box .ab-icon { font-size:24px; margin-bottom:10px; }
+.arch-box h5 { font-size:13px; font-weight:700; color:var(--charcoal); margin-bottom:8px; }
+.arch-box p  { font-size:11.5px; font-weight:300; color:var(--muted); line-height:1.7; flex:1; }
+
+.arch-chips {
+  display:flex; flex-direction:column; gap:5px; margin-top:12px;
+}
+
+.achip {
+  font-size:10.5px;
+  padding:5px 8px;
+  border-radius:2px;
+  background:rgba(255,255,255,0.5);
+  border:1px solid rgba(184,154,106,0.2);
+  color:var(--muteddark);
+  display:flex; align-items:center; gap:5px;
+}
+
+.achip::before { content:'↳'; opacity:0.4; }
+
+/* ─────────────────────────────────────────── */
+/* SLIDE 7 — 사용자 여정 비교                  */
+/* ─────────────────────────────────────────── */
+#s7 { background: var(--charcoal); }
+
+.journey-compare {
+  display:grid;
+  grid-template-columns:1fr 60px 1fr;
+  gap:0;
+  margin-top:32px;
+  flex:1;
+  align-items:start;
+}
+
+.jc-col {
+  display:flex; flex-direction:column; gap:10px;
+}
+
+.jc-divider {
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-start;
+  padding-top:40px;
+  gap:12px;
+}
+
+.jd-line {
+  width:1px; flex:1;
+  background:linear-gradient(to bottom, rgba(245,240,232,0.1), transparent);
+}
+
+.jd-vs {
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  font-style:italic;
+  color:rgba(245,240,232,0.15);
+}
+
+.jc-header {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:3px;
+  padding:8px 0;
+  border-bottom:1px solid;
+  margin-bottom:6px;
+}
+
+.jch-before { color:rgba(245,240,232,0.25); border-color:rgba(245,240,232,0.1); }
+.jch-after  { color:var(--rose); border-color:rgba(200,129,106,0.3); }
+
+.journey-step {
+  padding:14px 16px;
+  border-radius:3px;
+  display:flex; align-items:flex-start; gap:10px;
+  border:1px solid;
+}
+
+.js-before {
+  background:rgba(245,240,232,0.02);
+  border-color:rgba(245,240,232,0.06);
+  opacity:0.65;
+}
+
+.js-after {
+  background:rgba(200,129,106,0.06);
+  border-color:rgba(200,129,106,0.2);
+}
+
+.js-emoji { font-size:16px; flex-shrink:0; margin-top:1px; }
+
+.js-text h5 { font-size:12px; font-weight:500; color:var(--cream); margin-bottom:3px; }
+.js-text p  { font-size:11px; font-weight:300; color:rgba(245,240,232,0.4); line-height:1.55; }
+
+.js-after .js-text h5 { color:var(--blush2); }
+.js-after .js-text p  { color:rgba(245,240,232,0.5); }
+
+/* ─────────────────────────────────────────── */
+/* SLIDE 8 — 데이터 연결 맵                    */
+/* ─────────────────────────────────────────── */
+#s8 { background: var(--ivory); }
+
+.connection-map {
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  margin-top:32px;
+}
+
+.cm-center {
+  position:relative;
+  width:130px; height:130px;
+}
+
+.cmc-ring {
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:1px solid;
+  animation:pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity:0.4; transform:translate(-50%,-50%) scale(1); }
+  50% { opacity:0.8; transform:translate(-50%,-50%) scale(1.04); }
+}
+
+.cmc-r1 { width:130px;height:130px; border-color:rgba(200,129,106,0.4); animation-delay:0s; }
+.cmc-r2 { width:90px;height:90px; border-color:rgba(200,129,106,0.6); animation-delay:0.5s; }
+.cmc-r3 { width:50px;height:50px; border-color:rgba(200,129,106,0.8); background:rgba(200,129,106,0.08); }
+
+.cmc-label {
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px;
+  font-style:italic;
+  color:var(--rose);
+  white-space:nowrap;
+  text-align:center;
+  line-height:1.3;
+}
+
+.cm-satellite {
+  position:absolute;
+  width:120px;
+  padding:14px 16px;
+  border-radius:3px;
+  border:1px solid;
+  display:flex; flex-direction:column; gap:4px;
+}
+
+.cms1 { top:5%;  left:4%;   border-color:rgba(212,149,110,0.3); background:rgba(212,149,110,0.05); }
+.cms2 { top:5%;  right:4%;  border-color:rgba(154,142,196,0.3); background:rgba(154,142,196,0.05); }
+.cms3 { bottom:25%; left:2%;  border-color:rgba(122,158,142,0.3); background:rgba(122,158,142,0.05); }
+.cms4 { bottom:25%; right:2%; border-color:rgba(212,160,106,0.3); background:rgba(212,160,106,0.05); }
+.cms5 { bottom:2%; left:35%; border-color:rgba(184,154,106,0.3); background:rgba(184,154,106,0.05); }
+
+.cm-satellite .cs-icon { font-size:18px; margin-bottom:3px; }
+.cm-satellite h5 { font-size:11.5px; font-weight:700; color:var(--charcoal); }
+.cm-satellite p  { font-size:10px; color:var(--muted); line-height:1.5; }
+
+/* SVG lines */
+.cm-lines { position:absolute; inset:0; pointer-events:none; }
+
+.cm-insight-row {
+  display:flex; gap:10px;
+  margin-top:16px;
+}
+
+.ci-box {
+  flex:1; padding:12px 14px;
+  border-radius:3px;
+  background:rgba(255,255,255,0.6);
+  border:1px solid var(--border);
+}
+
+.ci-box .cib-label {
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--rose);
+  margin-bottom:5px;
+}
+
+.ci-box p { font-size:11.5px; color:var(--muted); line-height:1.6; font-weight:300; }
+
+/* ─────────────────────────────────────────── */
+/* SLIDE 9 — 기대 효과                         */
+/* ─────────────────────────────────────────── */
+#s9 { background: var(--cream); }
+
+.effect-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  grid-template-rows:repeat(2,1fr);
+  gap:16px;
+  margin-top:32px;
+  flex:1;
+}
+
+.effect-card {
+  padding:28px 28px;
+  border-radius:3px;
+  display:flex; flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+
+.effect-card::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:2px;
+}
+
+.ec-consumer { background:var(--ivory); border:1px solid var(--border); }
+.ec-consumer::before { background:linear-gradient(90deg, var(--rose), var(--blush)); }
+
+.ec-vendor { background:var(--parchment); border:1px solid var(--border); }
+.ec-vendor::before { background:linear-gradient(90deg, var(--gold), transparent); }
+
+.ec-platform { background:var(--ivory); border:1px solid var(--border); }
+.ec-platform::before { background:linear-gradient(90deg, var(--sage), transparent); }
+
+.ec-data { background:var(--parchment); border:1px solid var(--border); }
+.ec-data::before { background:linear-gradient(90deg, var(--rosegold), transparent); }
+
+.ec-tag {
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:3px;
+  margin-bottom:14px;
+}
+
+.ec-consumer .ec-tag { color:var(--rose); }
+.ec-vendor .ec-tag   { color:var(--gold); }
+.ec-platform .ec-tag { color:var(--sage); }
+.ec-data .ec-tag     { color:var(--rosegold); }
+
+.effect-card .ef-icon { font-size:28px; margin-bottom:10px; }
+.effect-card h4 { font-size:16px; font-weight:600; font-family:'Cormorant Garamond',serif; color:var(--charcoal); margin-bottom:10px; }
+.effect-card p  { font-size:12px; font-weight:300; color:var(--muted); line-height:1.8; flex:1; }
+
+.ef-stats {
+  display:flex; gap:10px; margin-top:14px;
+}
+
+.efs {
+  flex:1; padding:8px 10px; border-radius:2px;
+  text-align:center;
+  background:rgba(255,255,255,0.5);
+  border:1px solid var(--border);
+}
+
+.efs .big {
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px; font-weight:300;
+  color:var(--charcoal);
+  line-height:1;
+  margin-bottom:2px;
+}
+
+.efs small { font-size:9.5px; color:var(--muted); }
+
+/* ─────────────────────────────────────────── */
+/* SLIDE 10 — CLOSING                          */
+/* ─────────────────────────────────────────── */
+#s10 {
+  background:var(--charcoal);
+  flex-direction:row;
+}
+
+#s10 .slide-inner { flex-direction:row; padding:0; }
+
+#s10 .cl-left {
+  flex:0 0 50%;
+  padding:80px 72px;
+  display:flex; flex-direction:column; justify-content:center;
+  background:var(--charcoal);
+  position:relative;
+}
+
+#s10 .cl-right {
+  flex:1;
+  background:var(--rose);
+  padding:80px 60px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  position:relative;
+  overflow:hidden;
+}
+
+#s10 .cl-right::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(28,28,34,0.15) 0%, transparent 40%);
+}
+
+#s10 h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,4.5vw,64px);
+  font-weight:300;
+  line-height:1.05;
+  color:var(--cream);
+  margin-bottom:24px;
+}
+
+#s10 h2 em { font-style:italic; color:var(--rosegold); display:block; }
+
+#s10 .cl-desc {
+  font-size:13px;
+  font-weight:300;
+  color:rgba(245,240,232,0.45);
+  line-height:1.9;
+  margin-bottom:32px;
+  max-width:380px;
+}
+
+#s10 .cl-actions {
+  display:flex; flex-direction:column; gap:10px;
+  max-width:340px;
+}
+
+.cl-action-item {
+  padding:14px 18px;
+  border-radius:3px;
+  display:flex; align-items:center; gap:12px;
+  background:rgba(245,240,232,0.04);
+  border:1px solid rgba(245,240,232,0.08);
+}
+
+.cl-action-item .ai-num {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:var(--rose);
+  min-width:20px;
+}
+
+.cl-action-item span { font-size:12.5px; font-weight:400; color:var(--cream); }
+
+#s10 .cl-right .cr-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,5vw,72px);
+  font-weight:300;
+  font-style:italic;
+  color:#fff;
+  line-height:1.0;
+  position:relative; z-index:1;
+  margin-bottom:16px;
+}
+
+#s10 .cl-right .cr-sub {
+  font-size:13px;
+  font-weight:300;
+  color:rgba(255,255,255,0.65);
+  line-height:1.8;
+  position:relative; z-index:1;
+  max-width:300px;
+}
+
+/* ── NAV ── */
+.nav {
+  position:fixed;
+  bottom:28px; left:50%;
+  transform:translateX(-50%);
+  display:flex; align-items:center; gap:14px;
+  z-index:100;
+  background:rgba(28,28,34,0.85);
+  border:1px solid rgba(184,154,106,0.2);
+  backdrop-filter:blur(24px);
+  padding:7px 18px;
+  border-radius:40px;
+}
+
+.nav-btn {
+  background:none; border:none;
+  color:var(--cream); cursor:pointer;
+  padding:5px 12px; border-radius:20px;
+  font-size:13px;
+  transition:background 0.2s;
+  font-family:'DM Mono',monospace;
+}
+
+.nav-btn:hover { background:rgba(245,240,232,0.06); }
+.nav-btn:disabled { opacity:0.25; cursor:default; }
+
+.slide-ctr {
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  color:var(--muted);
+  min-width:44px;
+  text-align:center;
+  letter-spacing:1px;
+}
+
+.dots { display:flex; gap:5px; }
+.dot {
+  width:4px; height:4px; border-radius:50%;
+  background:rgba(245,240,232,0.15);
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.dot.active {
+  background:var(--rose);
+  width:14px; border-radius:2px;
+  box-shadow:0 0 6px var(--rose);
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ═══ SLIDE 1: COVER ═══ -->
+<div class="slide active" id="s1">
+  <div class="left-panel">
+    <div class="tex-paper"></div>
+    <div class="tex-lines"></div>
+    <div class="cover-eyebrow">UnderTheWorld Ontology Series</div>
+    <h1>결혼시장의<br><em>깨진 데이터</em></h1>
+    <p class="cover-sub">
+      웨딩홀·드레스·스튜디오·케이터링·허니문이<br>
+      각자의 섬 안에 갇혀 있다.<br><br>
+      <strong>3중 레이어 온톨로지</strong>로 사일로를 무너뜨리고<br>
+      소비자에게 맥락이 연결된 단 하나의 경험을 돌려준다.
+    </p>
+    <div class="slide-num">01 / 10</div>
+  </div>
+
+  <div class="right-panel">
+    <div class="silo-rings">
+      <div class="silo-ring sr1">
+        <span class="silo-label" style="top:16px;left:50%;transform:translateX(-50%)">BASE LAYER</span>
+      </div>
+      <div class="silo-ring sr2">
+        <span class="silo-label" style="top:12px;left:50%;transform:translateX(-50%)">DOMAIN LAYER</span>
+      </div>
+      <div class="silo-ring sr3">
+        <span class="silo-label" style="top:8px;left:50%;transform:translateX(-50%)">MODULE LAYER</span>
+      </div>
+      <div class="silo-core"></div>
+      <!-- nodes -->
+      <div class="silo-node" style="top:0;left:50%;transform:translateX(-50%)"></div>
+      <div class="silo-node" style="top:24%;right:3%;background:var(--gold);box-shadow:0 0 8px var(--gold)"></div>
+      <div class="silo-node" style="bottom:10%;right:8%;background:var(--sage);box-shadow:0 0 8px var(--sage)"></div>
+      <div class="silo-node" style="bottom:5%;left:30%;background:var(--rose)"></div>
+      <div class="silo-node" style="top:30%;left:2%;background:var(--blush);box-shadow:0 0 8px var(--blush)"></div>
+    </div>
+    <div class="cover-caption">WEDDING MARKET × ONTOLOGY</div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 2: 결혼시장 현황 ═══ -->
+<div class="slide" id="s2">
+  <div class="slide-inner">
+    <div class="col-left">
+      <div class="tex-paper"></div>
+      <div class="tag rose">MARKET OVERVIEW</div>
+      <div class="big-stat" style="font-size:clamp(48px,6vw,80px);color:var(--cream);">약<br><span style="color:var(--rose)">14조</span></div>
+      <div class="stat-label">대한민국 결혼 관련 연간 시장 규모</div>
+      <div class="market-list">
+        <div class="market-item">
+          <div class="mi-num">01</div>
+          <div class="mi-body">
+            <h4>평균 결혼 준비 비용</h4>
+            <p>수도권 기준 커플당 평균 5,000~8,000만 원 지출. 각 카테고리가 독립적으로 견적.</p>
+          </div>
+        </div>
+        <div class="market-item">
+          <div class="mi-num">02</div>
+          <div class="mi-body">
+            <h4>소비자 정보 탐색 기간</h4>
+            <p>평균 6~12개월. 플랫폼·블로그·카페를 전전하며 수백 개 탭을 열어 비교.</p>
+          </div>
+        </div>
+        <div class="market-item">
+          <div class="mi-num">03</div>
+          <div class="mi-body">
+            <h4>후기 신뢰 문제</h4>
+            <p>광고성 후기와 실제 후기 구분 불가. '웨딩 실패' 검색량 매년 증가.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-num" style="color:rgba(245,240,232,0.25)">02 / 10</div>
+    </div>
+
+    <div class="col-right">
+      <div class="tex-lines"></div>
+      <div class="tag gold" style="color:var(--gold)">MARKET CATEGORIES</div>
+      <p class="market-desc">
+        결혼 준비는 <strong style="color:var(--charcoal)">6~8개</strong>의 독립된 카테고리로 구성되며,<br>
+        각각 다른 플랫폼·업체·가격체계를 가진다.
+      </p>
+      <div class="category-pills">
+        <div class="cpill active">💒 웨딩홀</div>
+        <div class="cpill active">👗 드레스샵</div>
+        <div class="cpill active">📸 스튜디오</div>
+        <div class="cpill active">🍽️ 케이터링</div>
+        <div class="cpill dim">✈️ 허니문</div>
+        <div class="cpill dim">💄 메이크업</div>
+        <div class="cpill dim">💐 플라워</div>
+        <div class="cpill dim">💍 예물</div>
+      </div>
+      <div style="margin-top:28px; padding:20px; background:var(--parchment); border-radius:3px; border:1px solid var(--border);">
+        <div class="tag muted" style="margin-bottom:12px">KEY INSIGHT</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.9;font-weight:300;">
+          모든 카테고리가 <strong style="color:var(--charcoal)">연결되어 있어야 하지만</strong>,<br>
+          현실에서는 각자의 사일로에 갇혀 있다.<br>
+          소비자는 이 파편화된 정보를 스스로 통합해야 한다.
+        </p>
+      </div>
+      <div class="slide-num">02 / 10</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 3: 데이터 사일로 구조 ═══ -->
+<div class="slide" id="s3">
+  <div class="slide-inner" style="padding-bottom:0">
+    <div class="tex-paper"></div>
+    <div class="tex-lines"></div>
+    <div class="brand" style="color:var(--muted)">UnderTheWorld</div>
+    <div class="tag rose">DATA SILO STRUCTURE</div>
+    <div class="display-title" style="font-size:clamp(28px,3.5vw,48px);color:var(--charcoal)">각자의 섬 — <em style="color:var(--rose)">연결 없는 6개의 왕국</em></div>
+
+    <div class="silo-diagram">
+      <div class="silo-col">
+        <div class="silo-tower st-wedding">
+          <div class="silo-icon">💒</div>
+          <h5>웨딩홀</h5>
+          <div class="lock">🔒</div>
+        </div>
+        <div class="silo-base"></div>
+      </div>
+      <div class="silo-col" style="align-items:center;">
+        <div class="no-connect">⋯</div>
+        <div class="silo-tower st-dress">
+          <div class="silo-icon">👗</div>
+          <h5>드레스샵</h5>
+          <div class="lock">🔒</div>
+        </div>
+        <div class="silo-base"></div>
+      </div>
+      <div class="silo-col">
+        <div class="silo-tower st-studio">
+          <div class="silo-icon">📸</div>
+          <h5>스튜디오</h5>
+          <div class="lock">🔒</div>
+        </div>
+        <div class="silo-base"></div>
+      </div>
+      <div class="silo-col">
+        <div class="silo-tower st-catering">
+          <div class="silo-icon">🍽️</div>
+          <h5>케이터링</h5>
+          <div class="lock">🔒</div>
+        </div>
+        <div class="silo-base"></div>
+      </div>
+      <div class="silo-col">
+        <div class="silo-tower st-honey">
+          <div class="silo-icon">✈️</div>
+          <h5>허니문</h5>
+          <div class="lock">🔒</div>
+        </div>
+        <div class="silo-base"></div>
+      </div>
+      <div class="silo-col">
+        <div class="silo-tower st-ceremony">
+          <div class="silo-icon">💄</div>
+          <h5>메이크업</h5>
+          <div class="lock">🔒</div>
+        </div>
+        <div class="silo-base"></div>
+      </div>
+    </div>
+
+    <div class="silo-footer-text">각 카테고리는 독립 플랫폼 · 독립 견적 · 독립 리뷰 체계로 운영됨</div>
+
+    <div class="pain-row">
+      <div class="pain-chip"><span class="icon">📂</span> 데이터 중복 수집</div>
+      <div class="pain-chip"><span class="icon">🔀</span> 일정 연동 불가</div>
+      <div class="pain-chip"><span class="icon">💸</span> 총 예산 관리 불가</div>
+      <div class="pain-chip"><span class="icon">🤷</span> 패키지 최적화 없음</div>
+    </div>
+
+    <div class="slide-num">03 / 10</div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 4: 소비자 고통 지점 ═══ -->
+<div class="slide" id="s4">
+  <div class="slide-inner">
+    <div class="tex-paper" style="opacity:0.3"></div>
+    <div class="brand" style="color:rgba(245,240,232,0.2)">UnderTheWorld</div>
+    <div class="tag" style="color:var(--rose); margin-bottom:28px">CONSUMER PAIN POINTS</div>
+    <div class="display-title" style="font-size:clamp(28px,3.5vw,48px);color:var(--cream)">사일로가 만드는 <em style="color:var(--rosegold)">6가지 고통</em></div>
+
+    <div class="pain-grid">
+      <div class="pain-card pc-a">
+        <div class="pc-num">01 — DISCOVERY</div>
+        <div class="pc-icon">🔍</div>
+        <h4>정보 과부하 & 탐색 피로</h4>
+        <p>네이버 카페, 블로그, 유튜브, 전문 플랫폼을 동시에 탐색. 같은 업체 정보가 채널마다 달라 진짜를 알 수 없다.</p>
+        <div class="pc-impact">↳ 평균 탐색 시간 200+ 시간</div>
+      </div>
+      <div class="pain-card pc-b">
+        <div class="pc-num">02 — PRICING</div>
+        <div class="pc-icon">💰</div>
+        <h4>불투명 가격 & 숨겨진 추가 비용</h4>
+        <p>패키지 계약 후 식대 추가, 드레스 A/S 비용, 스튜디오 보정비 등이 나중에 청구. 총 예산의 15~30% 초과.</p>
+        <div class="pc-impact">↳ 예산 초과율 평균 23%</div>
+      </div>
+      <div class="pain-card pc-c">
+        <div class="pc-num">03 — SCHEDULING</div>
+        <div class="pc-icon">📅</div>
+        <h4>일정 연동 실패 & 충돌</h4>
+        <p>웨딩홀 날짜와 스튜디오·드레스 피팅·메이크업 리허설 일정이 각각 관리되어 충돌 발생. 직접 엑셀로 관리.</p>
+        <div class="pc-impact">↳ 일정 충돌 경험 61%</div>
+      </div>
+      <div class="pain-card pc-d">
+        <div class="pc-num">04 — TRUST</div>
+        <div class="pc-icon">⚠️</div>
+        <h4>광고 후기와 실제 후기 구분 불가</h4>
+        <p>업체가 직접 올린 리뷰와 실제 소비자 리뷰가 섞여 있다. 구조화되지 않은 텍스트로 객관적 비교 불가.</p>
+        <div class="pc-impact">↳ 후기 신뢰도 34점/100</div>
+      </div>
+      <div class="pain-card pc-e">
+        <div class="pc-num">05 — CONTEXT</div>
+        <div class="pc-icon">🧩</div>
+        <h4>맥락 없는 추천 & 개인화 부재</h4>
+        <p>내 예산·날짜·스타일·지역이 연결되지 않은 채 개별 추천. "5월 강남 야외 웨딩 + 드레스 A라인" 연계 검색 불가.</p>
+        <div class="pc-impact">↳ 추천 만족도 29%</div>
+      </div>
+      <div class="pain-card pc-f">
+        <div class="pc-num">06 — HANDOVER</div>
+        <div class="pc-icon">🤝</div>
+        <h4>업체 간 인수인계 공백</h4>
+        <p>웨딩홀이 케이터링에게, 드레스가 메이크업에게 정보를 전달하지 않는다. 당일 혼선의 70%는 이 공백에서 발생.</p>
+        <div class="pc-impact">↳ 당일 트러블 경험 44%</div>
+      </div>
+    </div>
+
+    <div class="slide-num" style="color:rgba(245,240,232,0.2)">04 / 10</div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 5: 3중 온톨로지 구조 ═══ -->
+<div class="slide" id="s5">
+  <div class="slide-inner">
+    <div class="onto-left">
+      <div class="tex-paper"></div>
+      <div class="tex-lines"></div>
+      <div class="tag gold">3-LAYER ONTOLOGY</div>
+      <div class="display-title" style="font-size:clamp(26px,3vw,44px);color:var(--charcoal);margin-bottom:28px">사일로를 녹이는<br><em style="color:var(--rose)">3중 구조의 해법</em></div>
+
+      <div class="concentric">
+        <div class="c-rect cr3"><span class="c-tag ct3">BASE LAYER</span></div>
+        <div class="c-rect cr2"><span class="c-tag ct2">DOMAIN LAYER</span></div>
+        <div class="c-rect cr1"><span class="c-tag ct1">MODULE LAYER</span></div>
+        <div class="c-core">💍</div>
+      </div>
+
+      <div class="slide-num">05 / 10</div>
+    </div>
+
+    <div class="onto-right">
+      <div class="tex-paper" style="opacity:0.2"></div>
+      <div class="tag" style="color:var(--rosegold)">LAYER DESCRIPTION</div>
+      <div class="onto-desc">
+        <div class="od-item">
+          <div class="od-dot gold"></div>
+          <div class="od-text">
+            <h5>Base Layer — 범용 온톨로지</h5>
+            <p>장소·업체·상품·사람·일정·가격의 보편 관계 정의. 웨딩홀·드레스·스튜디오 등 모든 카테고리 데이터를 하나의 구조로 통합 수용. 공공데이터 + 크롤링 + UGC 모두 연결.</p>
+          </div>
+        </div>
+        <div class="od-item">
+          <div class="od-dot rose"></div>
+          <div class="od-text">
+            <h5>Domain Layer — 결혼 특화 온톨로지</h5>
+            <p>카테고리 간 교차 관계값 자동 생성. "웨딩홀 A × 케이터링 B × 5월 예약" → 총 비용·가용 일정·충돌 가능성 자동 연산. 실시간 맥락 입력 없이 관계값 생성.</p>
+          </div>
+        </div>
+        <div class="od-item">
+          <div class="od-dot sage"></div>
+          <div class="od-text">
+            <h5>Module Layer — 사용자 맥락 온톨로지</h5>
+            <p>커플의 예산·날짜·스타일·지역·선호를 덮어씌워 초개인화 인사이트 생성. AI 에이전트가 이 레이어 기반으로 환각 없이 최적 패키지 자동 추천.</p>
+          </div>
+        </div>
+        <div style="margin-top:20px; padding:16px 18px; background:rgba(200,129,106,0.07); border:1px solid rgba(200,129,106,0.2); border-radius:3px;">
+          <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--rosegold);margin-bottom:6px">VS PALANTIR</div>
+          <p style="font-size:12px;color:rgba(245,240,232,0.45);line-height:1.7;font-weight:300;">팔란티어(2중·고비용·정부·대기업 전용)와 달리 모듈 레이어 추가로 일반 소비자도 사용 가능한 <strong style="color:var(--cream)">범용 저비용 구조</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 6: 솔루션 아키텍처 ═══ -->
+<div class="slide" id="s6">
+  <div class="slide-inner">
+    <div class="tex-paper"></div>
+    <div class="tex-lines"></div>
+    <div class="brand">UnderTheWorld</div>
+    <div class="tag rose">SOLUTION ARCHITECTURE</div>
+    <div class="display-title" style="font-size:clamp(26px,3.2vw,46px);color:var(--charcoal)">데이터가 흐르는 <em style="color:var(--rose)">4단계 파이프라인</em></div>
+
+    <div class="arch-flow">
+      <div class="arch-node">
+        <div class="arch-box ab-gold">
+          <div class="ab-layer">INPUT</div>
+          <div class="ab-icon">📥</div>
+          <h5>다중 소스 수집</h5>
+          <p>웨딩 플랫폼 크롤링, 공공데이터 API, 업체 직접 등록, 소비자 UGC 후기를 단일 파이프라인으로 수집.</p>
+          <div class="arch-chips">
+            <div class="achip">웨딩하우스 · 더웨딩북</div>
+            <div class="achip">업체 직등록 DB</div>
+            <div class="achip">소비자 후기 UGC</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-arrow">→<span>BASE</span></div>
+
+      <div class="arch-node">
+        <div class="arch-box ab-rose">
+          <div class="ab-layer">BASE LAYER</div>
+          <div class="ab-icon">🗂️</div>
+          <h5>구조화 & 관계 정의</h5>
+          <p>카테고리·지역·가격대·날짜·스타일을 온톨로지 노드로 변환. 업체 간 기본 관계(경쟁·보완·패키지) 정의.</p>
+          <div class="arch-chips">
+            <div class="achip">장소 × 날짜 가용 매핑</div>
+            <div class="achip">가격 정규화</div>
+            <div class="achip">후기 구조화</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-arrow">→<span>DOMAIN</span></div>
+
+      <div class="arch-node">
+        <div class="arch-box ab-sage">
+          <div class="ab-layer">DOMAIN LAYER</div>
+          <div class="ab-icon">⚙️</div>
+          <h5>교차 관계값 자동 생성</h5>
+          <p>웨딩홀 × 케이터링 × 스튜디오의 조합별 총비용·일정 충돌·패키지 시너지를 맥락 입력 없이 자동 연산.</p>
+          <div class="arch-chips">
+            <div class="achip">카테고리 간 일정 충돌 감지</div>
+            <div class="achip">패키지 총비용 자동 합산</div>
+            <div class="achip">시너지 업체 관계 그래프</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-arrow">→<span>MODULE</span></div>
+
+      <div class="arch-node">
+        <div class="arch-box ab-cream">
+          <div class="ab-layer">MODULE + AI</div>
+          <div class="ab-icon">✨</div>
+          <h5>초개인화 AI 에이전트</h5>
+          <p>커플의 예산·날짜·스타일·지역을 모듈 레이어로 덮어씌워 환각 없이 최적 패키지를 실시간 추천.</p>
+          <div class="arch-chips">
+            <div class="achip">맞춤 패키지 자동 구성</div>
+            <div class="achip">예산 범위 내 최적해 제시</div>
+            <div class="achip">업체 간 인수인계 자동화</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-num">06 / 10</div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 7: 사용자 여정 비교 ═══ -->
+<div class="slide" id="s7">
+  <div class="slide-inner">
+    <div class="tex-paper" style="opacity:0.2"></div>
+    <div class="brand" style="color:rgba(245,240,232,0.2)">UnderTheWorld</div>
+    <div class="tag" style="color:var(--rosegold)">BEFORE / AFTER JOURNEY</div>
+    <div class="display-title" style="font-size:clamp(26px,3vw,44px);color:var(--cream)">6개월의 지옥 <em style="color:var(--rose)">→ 하나의 흐름</em></div>
+
+    <div class="journey-compare">
+      <div class="jc-col">
+        <div class="jc-header jch-before">BEFORE — 현재 소비자 여정</div>
+        <div class="journey-step js-before">
+          <div class="js-emoji">😩</div>
+          <div class="js-text">
+            <h5>정보 탐색 (2~3개월)</h5>
+            <p>네이버 카페 200개 게시물 탐독, 유튜브 웨딩 후기 50편 시청, 블로그 100개 탭 오픈.</p>
+          </div>
+        </div>
+        <div class="journey-step js-before">
+          <div class="js-emoji">📞</div>
+          <div class="js-text">
+            <h5>개별 업체 문의 (1~2개월)</h5>
+            <p>웨딩홀 10곳, 드레스 5곳, 스튜디오 8곳 각각 방문·전화·카카오 문의. 견적서 28장 수동 비교.</p>
+          </div>
+        </div>
+        <div class="journey-step js-before">
+          <div class="js-emoji">🤯</div>
+          <div class="js-text">
+            <h5>일정 조율 & 충돌 (1개월)</h5>
+            <p>웨딩홀 날짜 확보 후 드레스·스튜디오 재조율. 엑셀로 직접 일정 관리. 평균 3회 충돌 경험.</p>
+          </div>
+        </div>
+        <div class="journey-step js-before">
+          <div class="js-emoji">😰</div>
+          <div class="js-text">
+            <h5>당일 혼선 & 사후 분쟁</h5>
+            <p>업체 간 인수인계 공백으로 당일 트러블. 추가 비용 청구 분쟁. 웨딩 후기에 공통적으로 등장.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="jc-divider">
+        <div class="jd-line"></div>
+        <div class="jd-vs">vs</div>
+        <div class="jd-line"></div>
+      </div>
+
+      <div class="jc-col">
+        <div class="jc-header jch-after">AFTER — 온톨로지 연결 경험</div>
+        <div class="journey-step js-after">
+          <div class="js-emoji">🎯</div>
+          <div class="js-text">
+            <h5>맥락 입력 1회</h5>
+            <p>날짜·예산·지역·스타일·인원 한 번 입력. Module Layer가 덮어씌워 전체 카테고리 동시 필터링.</p>
+          </div>
+        </div>
+        <div class="journey-step js-after">
+          <div class="js-emoji">✨</div>
+          <div class="js-text">
+            <h5>AI가 패키지 자동 구성</h5>
+            <p>Domain Layer 교차 연산으로 웨딩홀+드레스+스튜디오+케이터링 최적 조합 자동 제시. 총비용 즉시 산출.</p>
+          </div>
+        </div>
+        <div class="journey-step js-after">
+          <div class="js-emoji">📋</div>
+          <div class="js-text">
+            <h5>일정 자동 연동 & 충돌 사전 감지</h5>
+            <p>각 업체 일정이 온톨로지로 연결되어 피팅·리허설·당일 타임라인 자동 생성. 충돌 발생 전 알림.</p>
+          </div>
+        </div>
+        <div class="journey-step js-after">
+          <div class="js-emoji">🤝</div>
+          <div class="js-text">
+            <h5>업체 간 자동 인수인계</h5>
+            <p>Base Layer 공유 데이터로 웨딩홀→케이터링→메이크업 정보 자동 전달. 당일 혼선 제거.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-num" style="color:rgba(245,240,232,0.2)">07 / 10</div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 8: 데이터 연결 맵 ═══ -->
+<div class="slide" id="s8">
+  <div class="slide-inner">
+    <div class="tex-paper"></div>
+    <div class="tex-lines"></div>
+    <div class="brand">UnderTheWorld</div>
+    <div class="tag rose">ONTOLOGY CONNECTION MAP</div>
+    <div class="display-title" style="font-size:clamp(24px,3vw,42px);color:var(--charcoal)">온톨로지가 만드는 <em style="color:var(--rose)">자동 인사이트</em></div>
+
+    <div class="connection-map">
+      <svg class="cm-lines" viewBox="0 0 900 380" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+        <line x1="450" y1="190" x2="140" y2="70"  stroke="rgba(200,129,106,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="450" y1="190" x2="760" y2="70"  stroke="rgba(200,129,106,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="450" y1="190" x2="100" y2="260" stroke="rgba(200,129,106,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="450" y1="190" x2="800" y2="260" stroke="rgba(200,129,106,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="450" y1="190" x2="450" y2="330" stroke="rgba(200,129,106,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+      </svg>
+
+      <div class="cm-center">
+        <div class="cmc-ring cmc-r1"></div>
+        <div class="cmc-ring cmc-r2"></div>
+        <div class="cmc-ring cmc-r3"></div>
+        <div class="cmc-label">온톨로지<br>코어</div>
+      </div>
+
+      <div class="cm-satellite cms1">
+        <div class="cs-icon">💒</div>
+        <h5>웨딩홀</h5>
+        <p>홀 타입·수용인원·지역·가격·잔여 날짜</p>
+      </div>
+      <div class="cm-satellite cms2">
+        <div class="cs-icon">👗</div>
+        <h5>드레스샵</h5>
+        <p>스타일·사이즈·가격·피팅 일정·패키지</p>
+      </div>
+      <div class="cm-satellite cms3">
+        <div class="cs-icon">📸</div>
+        <h5>스튜디오</h5>
+        <p>컨셉·작가·촬영일·보정기간·원본 수</p>
+      </div>
+      <div class="cm-satellite cms4">
+        <div class="cs-icon">🍽️</div>
+        <h5>케이터링</h5>
+        <p>메뉴·인당단가·서비스 인원·식수 범위</p>
+      </div>
+      <div class="cm-satellite cms5">
+        <div class="cs-icon">✈️</div>
+        <h5>허니문</h5>
+        <p>목적지·기간·항공·호텔·예산 연동</p>
+      </div>
+    </div>
+
+    <div class="cm-insight-row">
+      <div class="ci-box">
+        <div class="cib-label">AUTO INSIGHT 01</div>
+        <p>"5월 15일 강남 200명 규모 → 가용 웨딩홀 3곳 + 조합 가능한 케이터링 5곳 + 충돌 없는 스튜디오 4곳 자동 매칭"</p>
+      </div>
+      <div class="ci-box">
+        <div class="cib-label">AUTO INSIGHT 02</div>
+        <p>"예산 4,000만 원 설정 시 → 웨딩홀 A + 드레스 B + 스튜디오 C 조합이 3,820만 원으로 최적. 절감 가능 180만 원."</p>
+      </div>
+      <div class="ci-box">
+        <div class="cib-label">AUTO INSIGHT 03</div>
+        <p>"드레스샵 X 이용 커플의 83%가 스튜디오 Y와 함께 예약 → 시너지 패키지 추천 및 할인 협상 자동 안내."</p>
+      </div>
+    </div>
+
+    <div class="slide-num">08 / 10</div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 9: 기대 효과 ═══ -->
+<div class="slide" id="s9">
+  <div class="slide-inner">
+    <div class="tex-paper"></div>
+    <div class="tex-lines"></div>
+    <div class="brand">UnderTheWorld</div>
+    <div class="tag sage">EXPECTED IMPACT</div>
+    <div class="display-title" style="font-size:clamp(26px,3.2vw,46px);color:var(--charcoal)">온톨로지 연결이 만드는 <em style="color:var(--rose)">4방향 가치</em></div>
+
+    <div class="effect-grid">
+      <div class="effect-card ec-consumer">
+        <div class="ec-tag">CONSUMER</div>
+        <div class="ef-icon">💑</div>
+        <h4>소비자 — 시간·비용·스트레스 절감</h4>
+        <p>평균 200시간의 탐색 시간을 10시간 이하로 단축. 예산 초과 없는 패키지 구성. 당일 혼선 없는 결혼식.</p>
+        <div class="ef-stats">
+          <div class="efs"><div class="big">-95%</div><small>탐색 시간</small></div>
+          <div class="efs"><div class="big">-23%</div><small>예산 초과율</small></div>
+          <div class="efs"><div class="big">+87%</div><small>만족도 예측</small></div>
+        </div>
+      </div>
+
+      <div class="effect-card ec-vendor">
+        <div class="ec-tag">VENDOR</div>
+        <div class="ef-icon">🏪</div>
+        <h4>업체 — 매칭 품질 & 수익 개선</h4>
+        <p>불필요한 가격 협상 감소. 자신의 서비스와 맞는 커플에게만 노출. 업체 간 시너지 패키지로 객단가 상승.</p>
+        <div class="ef-stats">
+          <div class="efs"><div class="big">+40%</div><small>매칭 전환율</small></div>
+          <div class="efs"><div class="big">+28%</div><small>패키지 객단가</small></div>
+        </div>
+      </div>
+
+      <div class="effect-card ec-platform">
+        <div class="ec-tag">PLATFORM</div>
+        <div class="ef-icon">🌐</div>
+        <h4>플랫폼 — 데이터 해자 & 락인</h4>
+        <p>UGC 데이터가 온톨로지로 축적될수록 관계값이 정교해짐. 분산 저장으로 알고리즘 없이 복원 불가한 경쟁 우위.</p>
+        <div class="ef-stats">
+          <div class="efs"><div class="big">∞</div><small>데이터 복리 증식</small></div>
+          <div class="efs"><div class="big">🔒</div><small>경쟁 해자</small></div>
+        </div>
+      </div>
+
+      <div class="effect-card ec-data">
+        <div class="ec-tag">AI AGENT</div>
+        <div class="ef-icon">🤖</div>
+        <h4>AI 에이전트 — 환각 없는 추천</h4>
+        <p>Module Layer 기반으로 100% 구조화된 데이터만 사용. 일반 LLM의 환각(Hallucination) 없이 실행 가능한 패키지만 추천.</p>
+        <div class="ef-stats">
+          <div class="efs"><div class="big">0%</div><small>환각률 목표</small></div>
+          <div class="efs"><div class="big">100%</div><small>실행 가능성</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-num">09 / 10</div>
+  </div>
+</div>
+
+<!-- ═══ SLIDE 10: CLOSING ═══ -->
+<div class="slide" id="s10">
+  <div class="slide-inner">
+    <div class="cl-left">
+      <div class="tex-paper"></div>
+      <div class="tex-lines"></div>
+      <div class="tag" style="color:var(--rosegold)">STRATEGIC CONCLUSION</div>
+      <h2>사일로를 무너뜨려<br><em>하나의 결혼을</em><br>만든다</h2>
+      <p class="cl-desc">
+        결혼시장의 14조 원은 사일로 속에 갇혀 있다.<br>
+        언더더월드의 3중 온톨로지는 그 벽을 허물고<br>
+        소비자에게 맥락이 연결된 단 하나의 경험을 돌려준다.
+      </p>
+      <div class="cl-actions">
+        <div class="cl-action-item">
+          <div class="ai-num">01</div>
+          <span>웨딩 카테고리 Base Layer 온톨로지 설계</span>
+        </div>
+        <div class="cl-action-item">
+          <div class="ai-num">02</div>
+          <span>업체 데이터 파이프라인 구축 & 크롤링</span>
+        </div>
+        <div class="cl-action-item">
+          <div class="ai-num">03</div>
+          <span>Module Layer 커플 맥락 입력 UX 기획</span>
+        </div>
+        <div class="cl-action-item">
+          <div class="ai-num">04</div>
+          <span>AI 에이전트 패키지 추천 엔진 개발</span>
+        </div>
+      </div>
+      <div class="slide-num" style="color:rgba(245,240,232,0.2)">10 / 10</div>
+    </div>
+
+    <div class="cl-right">
+      <div class="cr-title">결혼은<br>하나의<br>이야기다</div>
+      <p class="cr-sub">
+        각자의 섬에 갇힌 데이터를 온톨로지로 연결하면,<br>
+        소비자는 처음으로 결혼 준비 전체를<br>하나의 흐름으로 경험할 수 있다.
+      </p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-btn" id="prevBtn" onclick="go(-1)" disabled>←</button>
+  <div class="dots" id="dots"></div>
+  <span class="slide-ctr" id="ctr">01/10</span>
+  <button class="nav-btn" id="nextBtn" onclick="go(1)">→</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const N = slides.length;
+let cur = 0;
+
+const dotsEl = document.getElementById('dots');
+for(let i=0;i<N;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n){
+  slides[cur].classList.remove('active');
+  dotsEl.children[cur].classList.remove('active');
+  cur=n;
+  slides[cur].classList.add('active');
+  dotsEl.children[cur].classList.add('active');
+  document.getElementById('ctr').textContent=String(cur+1).padStart(2,'0')+'/'+String(N).padStart(2,'0');
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').disabled=cur===N-1;
+}
+
+function go(d){ const n=cur+d; if(n>=0&&n<N) goTo(n); }
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') go(-1);
+});
+</script>
+</body>
+</html>
